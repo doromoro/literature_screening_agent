@@ -1,0 +1,51 @@
+version: "v2-2026-05-31"
+criteria_version: "v2-2026-05-31"
+review_topic: "LLM-as-a-Judge / Agent-as-a-Judge scoping review"
+scope_summary: >
+  This review focuses on studies where an LLM or LLM-based Agent acts as an
+  evaluator, judge, critic, reviewer, verifier, or scorer for the text-based
+  outputs, interactions, processes, or task results of LLM/Agent-based systems.
+inclusion_criteria:
+  - code: "I1"
+    description: "An LLM or LLM-based Agent acts as a judge, evaluator, critic, reviewer, verifier, scorer, or similar evaluator."
+  - code: "I2"
+    description: "The evaluated target is a text-based output, interaction, process, or task result of an LLM/Agent-based system."
+  - code: "I3"
+    description: "The study presents methodological elements of LLM/Agent-based evaluation, such as criteria, rubrics, scoring, comparison methods, evaluation procedures, or validation strategies."
+  - code: "I4"
+    description: "The study addresses Agent-as-a-Judge structures such as multi-agent evaluators, debate-based evaluators, critic-verifier systems, or reviewer-judge workflows."
+  - code: "I5"
+    description: "For benchmark studies, evaluator design, judge protocol, rubric, or validation strategy is a core component."
+exclusion_criteria:
+  - code: "E1"
+    description: "No LLM/Agent-based evaluator is used or designed."
+  - code: "E2"
+    description: "The evaluated target is not an output, interaction, process, or task result of an LLM/Agent-based system."
+  - code: "E3"
+    description: "The study is mainly a benchmark or leaderboard, and the LLM/Agent evaluator is only an incidental scoring tool."
+  - code: "E4"
+    description: "Only conventional automatic metrics, rule-based evaluation, or embedding/similarity-based evaluation are used."
+  - code: "E5"
+    description: "Critic, feedback, or evaluation refers to an internal learning or optimization signal rather than an explicit LLM/Agent evaluator."
+  - code: "E6"
+    description: "The record is a review, survey, editorial, commentary, non-English item, or another document type excluded based on title/abstract or explicit metadata. Use full-text unavailable or duplicate only when explicitly provided in metadata."
+  - code: "E7"
+    description: "The study is pure biomedical, non-text multimodal, physical-system, robotics, control, or communication-system research with low direct relevance to text-based LLM/Agent evaluation."
+maybe_criteria:
+  - code: "M1"
+    description: "An LLM/Agent evaluator seems to be used, but the evaluator role is unclear."
+  - code: "M2"
+    description: "It is unclear whether the evaluated target is an LLM/Agent-based system."
+  - code: "M3"
+    description: "For benchmark or meta-evaluation studies, it is unclear whether evaluator design is a core component."
+  - code: "M4"
+    description: "Critic, feedback, verifier, self-refinement, or red-teaming is mentioned, but an explicit evaluation structure is unclear."
+decision_guidance:
+  include: "Suggest Include when both evaluator role and evaluated target are clearly in scope."
+  maybe: "Suggest Maybe when either evaluator role or evaluated target is plausible but unclear from title/abstract."
+  exclude: "Suggest Exclude when either evaluator role or evaluated target is clearly outside scope."
+human_check_rules:
+  include: "Include must set needs_human_check=true."
+  maybe: "Maybe must set needs_human_check=true."
+  exclude_clear: "Exclude may set needs_human_check=false only when the exclusion reason is clear."
+  exclude_ambiguous: "Exclude must set needs_human_check=true when there is ambiguity or potential false negative risk."
